@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hemant Interior — Admin CMS Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-mark">H</span>
+        <div>
+          <h1>HEMANT INTERIOR</h1>
+          <p>Website Admin CMS Dashboard</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div class="field">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" autocomplete="username" required placeholder="admin" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" autocomplete="current-password" required placeholder="Enter password" />
+        </div>
+        <p id="loginError" class="error-msg" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-full">Sign In to Dashboard</button>
+      </form>
+
+      <div class="login-hint">
+        Initial default login: <code>admin</code> / <code>hemant@2026</code> (you can change this inside <strong>Admin Login Settings</strong>).
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Shell -->
+  <div id="dashboardShell" class="dashboard-shell hidden">
+    <!-- Top Action Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand-mark sm">H</span>
+        <div>
+          <strong class="topbar-title">Hemant Interior CMS</strong>
+          <div class="topbar-meta">
+            <span id="signedInUser" class="user-pill">admin</span>
+            <span id="statusBadge" class="status-badge synced">Live &amp; Synced</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="saveDraftBtn" class="btn btn-outline">Save Draft</button>
+        <button type="button" id="previewBtn" class="btn btn-outline">Preview</button>
+        <button type="button" id="publishBtn" class="btn btn-gold">Publish</button>
+        <button type="button" id="discardBtn" class="btn btn-danger-outline">Discard Draft</button>
+        <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">View Live Site ↗</a>
+        <button type="button" id="logoutBtn" class="btn btn-ghost">Logout</button>
+      </div>
+    </header>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <aside class="sidebar">
+        <nav class="sidebar-nav" aria-label="CMS Sections">
+          <button type="button" class="tab-btn active" data-tab="projects">Projects &amp; Categories</button>
+          <button type="button" class="tab-btn" data-tab="videos">Site Videos</button>
+          <button type="button" class="tab-btn" data-tab="home">Home &amp; Materials</button>
+          <button type="button" class="tab-btn" data-tab="about">About &amp; Services</button>
+          <button type="button" class="tab-btn" data-tab="contact">Business &amp; Contact</button>
+          <button type="button" class="tab-btn" data-tab="settings">Admin Login Settings</button>
+        </nav>
+        <div class="sidebar-footer">
+          <p id="timestampsInfo"></p>
+        </div>
+      </aside>
+
+      <main class="editor-main" id="editorMain"></main>
+    </div>
+  </div>
+
+  <!-- Full-Screen Preview Modal -->
+  <div id="previewModal" class="preview-modal hidden" role="dialog" aria-modal="true" aria-label="Live Draft Preview">
+    <div class="preview-bar">
+      <div class="preview-title">
+        <strong>Draft Preview Mode</strong>
+        <span>Changes shown here are not live until you click Publish</span>
+      </div>
+      <div class="preview-jumps">
+        <button type="button" class="btn btn-sm btn-outline-light" data-jump="#hero">Home</button>
+        <button type="button" class="btn btn-sm btn-outline-light" data-jump="#portfolio">Projects</button>
+        <button type="button" class="btn btn-sm btn-outline-light" data-jump="#videos">Site Videos</button>
+        <button type="button" class="btn btn-sm btn-outline-light" data-jump="#about">About</button>
+        <button type="button" class="btn btn-sm btn-outline-light" data-jump="#contact">Contact</button>
+      </div>
+      <button type="button" id="closePreviewBtn" class="btn btn-sm btn-gold">Close Preview</button>
+    </div>
+    <iframe id="previewFrame" title="Draft Site Preview"></iframe>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

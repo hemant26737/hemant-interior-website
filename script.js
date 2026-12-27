@@ -1,4 +1,167 @@
-document.addEventListener("DOMContentLoaded", () => {
+async function loadLiveCmsIfAvailable() {
+  if (!window.location.protocol.startsWith("http")) return null;
+  try {
+    const isPreview = new URLSearchParams(window.location.search).get("preview") === "1";
+    const endpoint = isPreview ? "/api/cms?mode=preview" : "/api/cms";
+    const res = await fetch(endpoint, { credentials: "same-origin", cache: "no-store" });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+function escapeCmsHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function applyCmsContent(cms) {
+  if (!cms) return;
+  const setHtml = (sel, val) => {
+    const el = document.querySelector(sel);
+    if (el && val !== undefined) el.innerHTML = val;
+  };
+  const setText = (sel, val) => {
+    const el = document.querySelector(sel);
+    if (el && val !== undefined) el.textContent = val;
+  };
+
+  if (cms.business) {
+    setText(".navbar .brand-name", cms.business.brandName);
+    setText(".navbar .brand-sub", cms.business.brandSub);
+    setText(".footer .brand-name", cms.business.brandName);
+    setText(".footer-brand p", cms.business.footerDescription);
+    const waUrl = `https://wa.me/${cms.business.whatsappNumber}`;
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach((a) => {
+      a.href = waUrl;
+    });
+    document.querySelectorAll('a[href^="tel:"]').forEach((a) => {
+      a.href = `tel:+${cms.business.whatsappNumber}`;
+    });
+    setText(".contact-link-card strong", cms.business.phoneDisplay);
+  }
+
+  if (cms.hero) {
+    setText(".hero .eyebrow .desktop-only", cms.hero.eyebrowDesktop);
+    setText(".hero .eyebrow .mobile-only", cms.hero.eyebrowMobile);
+    setHtml(".hero h1", cms.hero.headline);
+    setHtml(".hero .hero-lead.desktop-only", cms.hero.leadDesktop);
+    setHtml(".hero .hero-lead.mobile-only", cms.hero.leadMobile);
+    if (Array.isArray(cms.hero.trustItems)) {
+      const items = document.querySelectorAll(".hero-trust .trust-item");
+      cms.hero.trustItems.forEach((t, i) => {
+        if (items[i]) {
+          items[i].querySelector("strong").textContent = t.value;
+          items[i].querySelector("span").textContent = t.label;
+        }
+      });
+    }
+    if (Array.isArray(cms.hero.slides)) {
+      cms.hero.slides.forEach((s, i) => {
+        const img = document.getElementById(`heroSlide${i + 1}`);
+        if (img && s.image) {
+          img.src = s.image;
+          if (s.alt) img.alt = s.alt;
+        }
+      });
+    }
+  }
+
+  if (cms.about) {
+    setText("#about .about-content h2", cms.about.heading);
+    const texts = document.querySelectorAll("#about .about-content .section-text");
+    if (texts[0]) texts[0].innerHTML = cms.about.lead;
+    if (texts[1]) texts[1].textContent = cms.about.secondaryText;
+    setText("#about .about-quote", `“${cms.about.quote}”`);
+    const aboutImg1 = document.querySelector("#about .brand-showcase-img");
+    if (aboutImg1 && cms.about.primaryImage) aboutImg1.src = cms.about.primaryImage;
+    const aboutImg2 = document.querySelector("#about .about-secondary-photo img");
+    if (aboutImg2 && cms.about.secondaryImage) aboutImg2.src = cms.about.secondaryImage;
+  }
+
+  if (cms.servicesSection && Array.isArray(cms.servicesSection.items)) {
+    const cards = document.querySelectorAll("#services .service-card");
+    cms.servicesSection.items.forEach((s, i) => {
+      if (cards[i]) {
+        cards[i].querySelector("h3").textContent = s.title;
+        cards[i].querySelector("p").textContent = s.description;
+      }
+    });
+  }
+
+  if (cms.portfolioSection) {
+    setText("#portfolio .eyebrow span:last-child", cms.portfolioSection.eyebrow);
+    setText("#portfolio h2", cms.portfolioSection.heading);
+    const grid = document.getElementById("portfolioGrid");
+    if (grid && Array.isArray(cms.portfolioSection.projects)) {
+      grid.innerHTML = cms.portfolioSection.projects
+        .map(
+          (p) => `
+          <article class="portfolio-card${p.featured ? " featured" : ""}" data-category="${escapeCmsHtml(p.category)}"
+            data-title="${escapeCmsHtml(p.title)}" data-scope="${escapeCmsHtml(p.scope)}">
+            <img src="${escapeCmsHtml(p.image)}" alt="${escapeCmsHtml(p.title)}" loading="lazy" />
+            <div class="portfolio-overlay">
+              <span class="portfolio-cat">${escapeCmsHtml(p.badge)}</span>
+              <h3>${escapeCmsHtml(p.title)}</h3>
+              <p>${escapeCmsHtml(p.summary)}</p>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+  }
+
+  if (cms.videosSection) {
+    setText("#videos h2", cms.videosSection.heading);
+    setText("#videos .section-subtitle", cms.videosSection.subtitle);
+    const vGrid = document.querySelector("#videos .video-grid");
+    if (vGrid && Array.isArray(cms.videosSection.items)) {
+      vGrid.innerHTML = cms.videosSection.items
+        .map(
+          (v) => `
+          <article class="video-card">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="${escapeCmsHtml(v.posterUrl)}">
+                <source src="${escapeCmsHtml(v.videoUrl)}" type="video/mp4" />
+              </video>
+            </div>
+            <div class="video-meta">
+              <span class="video-tag">${escapeCmsHtml(v.tag)}</span>
+              <h3>${escapeCmsHtml(v.title)}</h3>
+              <p>${escapeCmsHtml(v.description)}</p>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+  }
+
+  if (cms.whyUsSection && Array.isArray(cms.whyUsSection.cards)) {
+    const wCards = document.querySelectorAll(".why-us .why-card");
+    cms.whyUsSection.cards.forEach((c, i) => {
+      if (wCards[i]) {
+        wCards[i].querySelector("h3").textContent = c.title;
+        wCards[i].querySelector("p").textContent = c.description;
+      }
+    });
+  }
+
+  if (cms.contactSection) {
+    setText("#contact .contact-info .section-text", cms.contactSection.description);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  const cmsData = await loadLiveCmsIfAvailable();
+  if (cmsData) {
+    applyCmsContent(cmsData);
+  }
   // Footer year
   const yearEl = document.getElementById("year");
   if (yearEl) {
