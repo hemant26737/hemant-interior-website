@@ -423,3 +423,5 @@ if (!process.env.VERCEL) {
     console.log(`Admin Dashboard: http://localhost:${PORT}/admin`);
   });
 }
+
+export default handleRequest;
