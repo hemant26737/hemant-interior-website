@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.ts": {
+      "includeFiles": "node_modules/shaders/dist/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.ts" },
+    { "source": "/vendor/shaders/(.*)", "destination": "/api/index.ts" },
+    { "source": "/admin", "destination": "/admin.html" }
+  ]
+}

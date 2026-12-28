@@ -356,7 +356,10 @@ async function serveStaticFile(
   }
 }
 
-const server = http.createServer(async (req, res) => {
+export async function handleRequest(
+  req: http.IncomingMessage,
+  res: http.ServerResponse
+): Promise<void> {
   try {
     const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
     const pathname = decodeURIComponent(url.pathname);
@@ -410,9 +413,13 @@ const server = http.createServer(async (req, res) => {
     const message = err instanceof Error ? err.message : "Internal Server Error";
     sendJson(res, 500, { error: message });
   }
-});
+}
 
-server.listen(PORT, () => {
-  console.log(`Hemant Interior Website + Admin CMS running at http://localhost:${PORT}`);
-  console.log(`Admin Dashboard: http://localhost:${PORT}/admin`);
-});
+const server = http.createServer(handleRequest);
+
+if (!process.env.VERCEL) {
+  server.listen(PORT, () => {
+    console.log(`Hemant Interior Website + Admin CMS running at http://localhost:${PORT}`);
+    console.log(`Admin Dashboard: http://localhost:${PORT}/admin`);
+  });
+}
