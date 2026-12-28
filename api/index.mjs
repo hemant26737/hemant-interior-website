@@ -979,7 +979,8 @@ async function handleApiAuth(req, res) {
       ...session,
       storage: useSupabase() ? "supabase" : "local",
       hasUrl: Boolean(process.env.SUPABASE_URL),
-      hasKey: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY)
+      hasKey: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY),
+      supaEnvKeys: Object.keys(process.env).filter((k) => k.toUpperCase().includes("SUPA"))
     });
     return;
   }
