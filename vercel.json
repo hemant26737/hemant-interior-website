@@ -3,7 +3,7 @@
   "version": 2,
   "builds": [
     {
-      "src": "server.ts",
+      "src": "api/index.mjs",
       "use": "@vercel/node",
       "config": {
         "includeFiles": [
@@ -18,8 +18,8 @@
     { "src": "videos/**", "use": "@vercel/static" }
   ],
   "routes": [
-    { "src": "/api/(.*)", "dest": "/server.ts" },
-    { "src": "/vendor/shaders/(.*)", "dest": "/server.ts" },
+    { "src": "/api/(.*)", "dest": "/api/index.mjs" },
+    { "src": "/vendor/shaders/(.*)", "dest": "/api/index.mjs" },
     { "src": "/admin", "dest": "/admin.html" },
     { "src": "/admin/", "dest": "/admin.html" },
     { "src": "/", "dest": "/index.html" }
