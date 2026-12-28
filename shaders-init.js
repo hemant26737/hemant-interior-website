@@ -9,6 +9,7 @@ async function initLuxuryShaders() {
     return;
   }
 
+  // Hero: Visible warm gold Aurora + floating luxury light particles
   const heroCanvas = document.getElementById("heroShaderCanvas");
   if (heroCanvas instanceof HTMLCanvasElement) {
     try {
@@ -17,21 +18,24 @@ async function initLuxuryShaders() {
         {
           components: [
             {
-              type: "FlowingGradient",
-              id: "hero-flow",
+              type: "Aurora",
+              id: "hero-aurora",
               props: {
                 colorA: "#0e1715",
-                colorB: "#17332c",
-                colorC: "#c89d54",
-                speed: 0.18,
-                scale: 1.4,
+                colorB: "#1d453b",
+                colorC: "#d9b472",
+                speed: 0.32,
+                intensity: 1.15,
               },
             },
             {
-              type: "FilmGrain",
-              id: "hero-grain",
+              type: "FloatingParticles",
+              id: "hero-particles",
               props: {
-                intensity: 0.04,
+                color: "#f0d8a8",
+                count: 45,
+                speed: 0.28,
+                size: 1.4,
               },
             },
           ],
@@ -49,6 +53,7 @@ async function initLuxuryShaders() {
     }
   }
 
+  // Why-Us Dark Section: Flowing gold & emerald architectural waves
   const whyCanvas = document.getElementById("whyUsShaderCanvas");
   if (whyCanvas instanceof HTMLCanvasElement) {
     try {
@@ -61,17 +66,17 @@ async function initLuxuryShaders() {
               id: "why-flow",
               props: {
                 colorA: "#0e1715",
-                colorB: "#17332c",
-                colorC: "#8f6b32",
-                speed: 0.15,
-                scale: 1.2,
+                colorB: "#1c3d35",
+                colorC: "#c89d54",
+                speed: 0.36,
+                scale: 1.35,
               },
             },
             {
               type: "Vignette",
               id: "why-vignette",
               props: {
-                intensity: 0.35,
+                intensity: 0.32,
               },
             },
           ],

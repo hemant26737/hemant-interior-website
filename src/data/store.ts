@@ -19,9 +19,9 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     eyebrowMobile: "Mumbai • Navi Mumbai • Thane • Pune • Goa",
     headline: "Transforming Spaces Into <em>Timeless Luxury.</em>",
     leadDesktop:
-      "Turnkey interiors for <strong>homes, kitchens &amp; offices</strong>&mdash;crafted with certified <strong>BWR &amp; BWP marine plywood</strong>.",
+      "Turnkey homes, kitchens &amp; offices in certified <strong>BWR &amp; BWP plywood</strong>.",
     leadMobile:
-      "Turnkey <strong>homes, kitchens &amp; offices</strong> in certified <strong>BWR &amp; BWP plywood</strong>.",
+      "Turnkey interiors in <strong>BWR &amp; BWP plywood</strong>.",
     ctaPrimary: "Book Free Site Visit →",
     trustItems: [
       { value: "100%", label: "Turnkey Execution" },
@@ -67,12 +67,11 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   ],
   about: {
     eyebrow: "About Hemant Interior",
-    heading: "Precision Craftsmanship & Honest Execution",
-    lead: "End-to-end turnkey interiors for homes, villas, and offices across Mumbai, Navi Mumbai, Mira Bhayandar, Thane, Pune, Maharashtra, and Goa.",
-    secondaryText:
-      "One experienced team managing carpentry, civil, electrical, and painting under strict quality supervision.",
+    heading: "Crafted to Last. Delivered on Time.",
+    lead: "Turnkey interiors across Mumbai, Navi Mumbai, Mira Bhayandar, Thane, Pune, Maharashtra & Goa.",
+    secondaryText: "",
     quote:
-      "Certified BWR & BWP marine plywood, branded hardware, and transparent item-wise pricing.",
+      "Certified BWR & BWP marine plywood & transparent pricing.",
     primaryImage: "images/imgi_224_2.jpg",
     secondaryImage:
       "images/imgi_85_AL4_8WiCrjVWR1ewVAaijkJdt61XjZrquh43xc2Nb5JZgfb0hP4bemGO9LHGaq25a8uMfRfKvCsl6r7PJVU_3cGQnAlpUVyfU_7YJB-n8XT9wsQKQcB1W59ncyekKf1emrgHcfqukjv4lWPJPYo=s1360-w1360-h1020-r.webp",
