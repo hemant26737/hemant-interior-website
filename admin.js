@@ -105,6 +105,29 @@
     }
   }
 
+  const toggleLoginPasswordBtn = document.getElementById("toggleLoginPassword");
+  const loginPasswordInput = document.getElementById("loginPassword");
+  if (toggleLoginPasswordBtn && loginPasswordInput) {
+    toggleLoginPasswordBtn.addEventListener("click", () => {
+      const showing = loginPasswordInput.type === "text";
+      loginPasswordInput.type = showing ? "password" : "text";
+      toggleLoginPasswordBtn.setAttribute(
+        "aria-label",
+        showing ? "Show password" : "Hide password"
+      );
+      toggleLoginPasswordBtn.setAttribute(
+        "title",
+        showing ? "Show password" : "Hide password"
+      );
+      const openIcon = toggleLoginPasswordBtn.querySelector(".eye-open");
+      const closedIcon = toggleLoginPasswordBtn.querySelector(".eye-closed");
+      if (openIcon && closedIcon) {
+        openIcon.classList.toggle("hidden", !showing);
+        closedIcon.classList.toggle("hidden", showing);
+      }
+    });
+  }
+
   loginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     loginError.textContent = "";

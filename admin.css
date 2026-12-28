@@ -205,6 +205,36 @@ body {
   box-shadow: 0 0 0 3px rgba(23, 51, 44, 0.12);
 }
 
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrap input {
+  padding-right: 42px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: var(--muted);
+  border-radius: 4px;
+}
+
+.password-toggle:hover {
+  color: var(--obsidian);
+}
+
 .error-msg {
   color: var(--danger);
   font-size: 0.85rem;
