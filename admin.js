@@ -142,98 +142,135 @@
     document.getElementById("loginPassword")
   );
 
+  async function withButtonLoading(btn, loadingLabel, fn) {
+    if (!btn || btn.disabled) return;
+    const originalHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.classList.add("is-loading");
+    btn.innerHTML = `<span class="btn-spinner" aria-hidden="true"></span><span>${escapeHtml(loadingLabel)}</span>`;
+    try {
+      return await fn();
+    } finally {
+      btn.disabled = false;
+      btn.classList.remove("is-loading");
+      btn.innerHTML = originalHtml;
+    }
+  }
+
   loginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     loginError.textContent = "";
+    const submitBtn = loginForm.querySelector('button[type="submit"]');
     const username = document.getElementById("loginUsername").value.trim();
     const password = document.getElementById("loginPassword").value;
-    try {
-      const res = await apiJson("/api/auth", {
-        method: "POST",
-        body: JSON.stringify({ username, password }),
-      });
-      state.authenticated = true;
-      state.username = res.username || username;
-      await loadAdminCms();
-      showDashboard();
-    } catch (err) {
-      loginError.textContent = err.message || "Login failed.";
-    }
-  });
-
-  document.getElementById("logoutBtn").addEventListener("click", async () => {
-    await apiJson("/api/auth", {
-      method: "POST",
-      body: JSON.stringify({ action: "logout" }),
+    await withButtonLoading(submitBtn, "Signing in...", async () => {
+      try {
+        const res = await apiJson("/api/auth", {
+          method: "POST",
+          body: JSON.stringify({ username, password }),
+        });
+        state.authenticated = true;
+        state.username = res.username || username;
+        await loadAdminCms();
+        showDashboard();
+      } catch (err) {
+        loginError.textContent = err.message || "Login failed.";
+      }
     });
-    state.authenticated = false;
-    showLogin();
   });
 
-  document.getElementById("saveDraftBtn").addEventListener("click", async () => {
-    try {
-      const env = await apiJson("/api/cms", {
-        method: "POST",
-        body: JSON.stringify({ action: "save-draft", content: state.draft }),
-      });
-      state.envelope = env;
-      setDirtyBadge(env.hasUnpublishedChanges);
-      showToast("Draft saved! Click Preview to inspect before publishing.");
-    } catch (err) {
-      showToast(err.message);
-    }
+  document.getElementById("logoutBtn").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    await withButtonLoading(btn, "Logging out...", async () => {
+      try {
+        await apiJson("/api/auth", {
+          method: "POST",
+          body: JSON.stringify({ action: "logout" }),
+        });
+        state.authenticated = false;
+        showLogin();
+      } catch (err) {
+        showToast(err.message || "Logout failed.");
+      }
+    });
   });
 
-  document.getElementById("publishBtn").addEventListener("click", async () => {
-    try {
-      const env = await apiJson("/api/cms", {
-        method: "POST",
-        body: JSON.stringify({ action: "publish", content: state.draft }),
-      });
-      state.envelope = env;
-      state.draft = JSON.parse(JSON.stringify(env.draft));
-      setDirtyBadge(false);
-      timestampsInfo.textContent = `Last published: ${new Date(
-        env.publishedAt
-      ).toLocaleString()}`;
-      showToast("Published to live website! Unused uploads cleaned up.");
-    } catch (err) {
-      showToast(err.message);
-    }
+  document.getElementById("saveDraftBtn").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    await withButtonLoading(btn, "Saving...", async () => {
+      try {
+        const env = await apiJson("/api/cms", {
+          method: "POST",
+          body: JSON.stringify({ action: "save-draft", content: state.draft }),
+        });
+        state.envelope = env;
+        setDirtyBadge(env.hasUnpublishedChanges);
+        showToast("Draft saved! Click Preview to inspect before publishing.");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
   });
 
-  document.getElementById("discardBtn").addEventListener("click", async () => {
+  document.getElementById("publishBtn").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    await withButtonLoading(btn, "Publishing...", async () => {
+      try {
+        const env = await apiJson("/api/cms", {
+          method: "POST",
+          body: JSON.stringify({ action: "publish", content: state.draft }),
+        });
+        state.envelope = env;
+        state.draft = JSON.parse(JSON.stringify(env.draft));
+        setDirtyBadge(false);
+        timestampsInfo.textContent = `Last published: ${new Date(
+          env.publishedAt
+        ).toLocaleString()}`;
+        showToast("Published to live website! Unused uploads cleaned up.");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+  });
+
+  document.getElementById("discardBtn").addEventListener("click", async (e) => {
     if (!confirm("Discard all unpublished draft changes and revert to live?")) {
       return;
     }
-    try {
-      const env = await apiJson("/api/cms", {
-        method: "POST",
-        body: JSON.stringify({ action: "discard" }),
-      });
-      state.envelope = env;
-      state.draft = JSON.parse(JSON.stringify(env.draft));
-      setDirtyBadge(false);
-      renderCurrentTab();
-      showToast("Draft discarded. Reverted to live published content.");
-    } catch (err) {
-      showToast(err.message);
-    }
+    const btn = e.currentTarget;
+    await withButtonLoading(btn, "Discarding...", async () => {
+      try {
+        const env = await apiJson("/api/cms", {
+          method: "POST",
+          body: JSON.stringify({ action: "discard" }),
+        });
+        state.envelope = env;
+        state.draft = JSON.parse(JSON.stringify(env.draft));
+        setDirtyBadge(false);
+        renderCurrentTab();
+        showToast("Draft discarded. Reverted to live published content.");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
   });
 
-  document.getElementById("previewBtn").addEventListener("click", async () => {
-    try {
-      const env = await apiJson("/api/cms", {
-        method: "POST",
-        body: JSON.stringify({ action: "save-draft", content: state.draft }),
-      });
-      state.envelope = env;
-      setDirtyBadge(env.hasUnpublishedChanges);
-      previewFrame.src = `/?preview=1&t=${Date.now()}`;
-      previewModal.classList.remove("hidden");
-    } catch (err) {
-      showToast(err.message);
-    }
+  document.getElementById("previewBtn").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    await withButtonLoading(btn, "Opening...", async () => {
+      try {
+        const env = await apiJson("/api/cms", {
+          method: "POST",
+          body: JSON.stringify({ action: "save-draft", content: state.draft }),
+        });
+        state.envelope = env;
+        setDirtyBadge(env.hasUnpublishedChanges);
+        previewFrame.src = `/?preview=1&t=${Date.now()}`;
+        previewModal.classList.remove("hidden");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
   });
 
   document.getElementById("closePreviewBtn").addEventListener("click", () => {
@@ -975,26 +1012,30 @@
 
     document.getElementById("credsForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const form = e.currentTarget;
+      const submitBtn = form.querySelector('button[type="submit"]');
       const msgEl = document.getElementById("credsMsg");
       msgEl.textContent = "";
-      try {
-        const res = await apiJson("/api/auth", {
-          method: "POST",
-          body: JSON.stringify({
-            action: "update-credentials",
-            currentPassword: document.getElementById("curPass").value,
-            username: document.getElementById("newUser").value.trim(),
-            password: document.getElementById("newPass").value,
-          }),
-        });
-        state.username = res.username;
-        signedInUser.textContent = res.username;
-        document.getElementById("curPass").value = "";
-        document.getElementById("newPass").value = "";
-        showToast("Admin username & password updated!");
-      } catch (err) {
-        msgEl.textContent = err.message;
-      }
+      await withButtonLoading(submitBtn, "Updating...", async () => {
+        try {
+          const res = await apiJson("/api/auth", {
+            method: "POST",
+            body: JSON.stringify({
+              action: "update-credentials",
+              currentPassword: document.getElementById("curPass").value,
+              username: document.getElementById("newUser").value.trim(),
+              password: document.getElementById("newPass").value,
+            }),
+          });
+          state.username = res.username;
+          signedInUser.textContent = res.username;
+          document.getElementById("curPass").value = "";
+          document.getElementById("newPass").value = "";
+          showToast("Admin username & password updated!");
+        } catch (err) {
+          msgEl.textContent = err.message;
+        }
+      });
     });
   }
 
