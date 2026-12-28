@@ -43,6 +43,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
 }
 
 body {
@@ -1334,6 +1335,14 @@ h2 {
   gap: 8px;
 }
 
+.contact-info,
+.contact-form-wrap,
+.quote-form,
+.form-group {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .contact-form-wrap {
   background-color: var(--bg-white);
   border: 1px solid var(--border-subtle);
@@ -1827,12 +1836,32 @@ h2 {
   }
 
   .hero-trust {
-    gap: 18px 24px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+
+  .trust-item strong {
+    font-size: 1.05rem;
+  }
+
+  .trust-item span {
+    font-size: 0.72rem;
   }
 
   .trust-divider {
     display: none;
+  }
+
+  .hero .eyebrow {
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    gap: 8px;
+  }
+
+  .hero .eyebrow-line {
+    width: 20px;
   }
 
   .section {
@@ -1844,7 +1873,7 @@ h2 {
   }
 
   .contact-form-wrap {
-    padding: 24px 20px;
+    padding: 20px 16px;
   }
 
   .filter-bar {
