@@ -1,6 +1,34 @@
+import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import http from "node:http";
 import path from "node:path";
+
+function loadEnvFiles(): void {
+  for (const filename of [".env", ".env.local"]) {
+    const filePath = path.join(process.cwd(), filename);
+    if (!fsSync.existsSync(filePath)) continue;
+    const lines = fsSync.readFileSync(filePath, "utf8").split(/\r?\n/);
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith("#")) continue;
+      const eqIdx = line.indexOf("=");
+      if (eqIdx === -1) continue;
+      const key = line.slice(0, eqIdx).trim();
+      let val = line.slice(eqIdx + 1).trim();
+      if (
+        (val.startsWith('"') && val.endsWith('"')) ||
+        (val.startsWith("'") && val.endsWith("'"))
+      ) {
+        val = val.slice(1, -1);
+      }
+      if (key && process.env[key] === undefined) {
+        process.env[key] = val;
+      }
+    }
+  }
+}
+
+loadEnvFiles();
 import {
   buildClearSessionCookieHeader,
   buildSessionCookieHeader,
