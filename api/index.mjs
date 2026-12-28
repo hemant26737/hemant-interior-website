@@ -443,6 +443,18 @@ function supabaseHeaders(extra) {
 function hashPassword(password) {
   return crypto.createHash("sha256").update(password, "utf8").digest("hex");
 }
+function verifyPasswordAgainstStored(password, stored) {
+  if (/^[a-f0-9]{64}$/i.test(stored)) {
+    return {
+      ok: timingSafeStringEqual(hashPassword(password), stored.toLowerCase()),
+      needsRehash: false
+    };
+  }
+  return {
+    ok: timingSafeStringEqual(password, stored),
+    needsRehash: true
+  };
+}
 function timingSafeStringEqual(a, b) {
   const bufA = Buffer.from(a, "utf8");
   const bufB = Buffer.from(b, "utf8");
@@ -477,7 +489,7 @@ async function readOrCreateAdminConfig() {
         };
       }
     }
-    await fetch(`${baseUrl}/rest/v1/admin_config`, {
+    const upsertRes = await fetch(`${baseUrl}/rest/v1/admin_config`, {
       method: "POST",
       headers: supabaseHeaders({ Prefer: "resolution=merge-duplicates" }),
       body: JSON.stringify({
@@ -487,6 +499,9 @@ async function readOrCreateAdminConfig() {
         session_secret: fallbackConfig.sessionSecret
       })
     });
+    if (!upsertRes.ok) {
+      throw new Error(`Supabase admin_config seed failed: ${upsertRes.status}`);
+    }
     return fallbackConfig;
   }
   await ensureLocalDirs();
@@ -525,12 +540,19 @@ async function writeAdminConfig(config) {
 async function verifyAdminCredentials(username, password) {
   const cfg = await readOrCreateAdminConfig();
   const userOk = timingSafeStringEqual(username.trim(), cfg.username);
-  const passOk = timingSafeStringEqual(hashPassword(password), cfg.passwordHash);
+  const { ok: passOk, needsRehash } = verifyPasswordAgainstStored(password, cfg.passwordHash);
+  if (userOk && passOk && needsRehash) {
+    await writeAdminConfig({
+      ...cfg,
+      passwordHash: hashPassword(password)
+    });
+  }
   return userOk && passOk;
 }
 async function updateAdminCredentials(currentPassword, newUsername, newPassword) {
   const cfg = await readOrCreateAdminConfig();
-  if (!timingSafeStringEqual(hashPassword(currentPassword), cfg.passwordHash)) {
+  const { ok: currentOk } = verifyPasswordAgainstStored(currentPassword, cfg.passwordHash);
+  if (!currentOk) {
     return { ok: false, error: "Current password is incorrect." };
   }
   const cleanUser = newUsername.trim();
@@ -628,19 +650,20 @@ async function readCmsEnvelope() {
       `${baseUrl}/rest/v1/site_content?id=eq.1&select=*`,
       { headers: supabaseHeaders() }
     );
-    if (res.ok) {
-      const rows = await res.json();
-      if (rows[0]) {
-        const draft = mergeWithDefaults(rows[0].draft);
-        const published = mergeWithDefaults(rows[0].published);
-        return {
-          draft,
-          published,
-          updatedAt: rows[0].updated_at || now,
-          publishedAt: rows[0].published_at || now,
-          hasUnpublishedChanges: computeHasUnpublished(draft, published)
-        };
-      }
+    if (!res.ok) {
+      throw new Error(`Supabase site_content read failed: ${res.status}`);
+    }
+    const rows = await res.json();
+    if (rows[0]) {
+      const draft = mergeWithDefaults(rows[0].draft);
+      const published = mergeWithDefaults(rows[0].published);
+      return {
+        draft,
+        published,
+        updatedAt: rows[0].updated_at || now,
+        publishedAt: rows[0].published_at || now,
+        hasUnpublishedChanges: computeHasUnpublished(draft, published)
+      };
     }
     await writeCmsEnvelope(defaultEnvelope);
     return defaultEnvelope;
