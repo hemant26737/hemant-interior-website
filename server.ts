@@ -44,7 +44,6 @@ import {
   saveDraftContent,
   saveUploadedMedia,
   updateAdminCredentials,
-  updateAdminPasswordDirect,
   verifyAdminCredentials,
   verifySessionToken,
 } from "./src/server/cms-storage.server.ts";
@@ -200,21 +199,6 @@ async function handleApiAuth(
         { ok: true, username: result.username },
         { "Set-Cookie": buildSessionCookieHeader(token) }
       );
-      return;
-    }
-
-    if (body.action === "quick-password") {
-      const session = await getSession(req);
-      if (!session.authenticated) {
-        sendJson(res, 401, { ok: false, error: "Unauthorized" });
-        return;
-      }
-      const result = await updateAdminPasswordDirect(String(body.password || ""));
-      if (!result.ok || !result.username) {
-        sendJson(res, 400, { ok: false, error: result.error });
-        return;
-      }
-      sendJson(res, 200, { ok: true, username: result.username });
       return;
     }
 
