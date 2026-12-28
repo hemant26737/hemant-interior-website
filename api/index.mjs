@@ -975,13 +975,7 @@ async function getSession(req) {
 async function handleApiAuth(req, res) {
   if (req.method === "GET") {
     const session = await getSession(req);
-    sendJson(res, 200, {
-      ...session,
-      storage: useSupabase() ? "supabase" : "local",
-      hasUrl: Boolean(process.env.SUPABASE_URL),
-      hasKey: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY),
-      supaEnvKeys: Object.keys(process.env).filter((k) => k.toUpperCase().includes("SUPA"))
-    });
+    sendJson(res, 200, session);
     return;
   }
   if (req.method === "POST") {
