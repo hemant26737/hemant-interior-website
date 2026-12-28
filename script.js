@@ -102,7 +102,8 @@ function applyCmsContent(cms) {
         .map(
           (p) => `
           <article class="portfolio-card${p.featured ? " featured" : ""}" data-category="${escapeCmsHtml(p.category)}"
-            data-title="${escapeCmsHtml(p.title)}" data-scope="${escapeCmsHtml(p.scope)}">
+            data-title="${escapeCmsHtml(p.title)}" data-scope="${escapeCmsHtml(p.scope)}"
+            role="button" tabindex="0" aria-label="View ${escapeCmsHtml(p.title)}">
             <img src="${escapeCmsHtml(p.image)}" alt="${escapeCmsHtml(p.title)}" loading="lazy" />
             <div class="portfolio-overlay">
               <span class="portfolio-cat">${escapeCmsHtml(p.badge)}</span>
@@ -295,7 +296,16 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // Portfolio filtering
   const filterBtns = document.querySelectorAll(".filter-btn");
-  const portfolioCards = Array.from(document.querySelectorAll(".portfolio-card"));
+  const portfolioGrid = document.getElementById("portfolioGrid");
+  const getPortfolioCards = () => Array.from(document.querySelectorAll(".portfolio-card"));
+
+  getPortfolioCards().forEach((card) => {
+    if (!card.hasAttribute("role")) card.setAttribute("role", "button");
+    if (!card.hasAttribute("tabindex")) card.setAttribute("tabindex", "0");
+    if (!card.hasAttribute("aria-label") && card.dataset.title) {
+      card.setAttribute("aria-label", `View ${card.dataset.title}`);
+    }
+  });
 
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -307,7 +317,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       btn.classList.add("active");
       btn.setAttribute("aria-selected", "true");
 
-      portfolioCards.forEach((card) => {
+      getPortfolioCards().forEach((card) => {
         const match = filter === "all" || card.dataset.category === filter;
         card.classList.toggle("hidden", !match);
       });
@@ -325,12 +335,14 @@ document.addEventListener("DOMContentLoaded", async () => {
   let activeIndex = 0;
 
   function getVisibleCards() {
-    return portfolioCards.filter((c) => !c.classList.contains("hidden"));
+    return getPortfolioCards().filter((c) => !c.classList.contains("hidden"));
   }
 
   function openLightbox(card) {
+    if (!lightbox || !card) return;
     const visible = getVisibleCards();
     activeIndex = visible.indexOf(card);
+    if (activeIndex < 0) activeIndex = 0;
     updateLightboxContent(visible[activeIndex]);
     lightbox.classList.add("open");
     lightbox.setAttribute("aria-hidden", "false");
@@ -340,21 +352,36 @@ document.addEventListener("DOMContentLoaded", async () => {
   function updateLightboxContent(card) {
     if (!card) return;
     const img = card.querySelector("img");
-    lightboxImg.src = img.src;
-    lightboxImg.alt = img.alt;
+    if (img) {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+    }
     lightboxTitle.textContent = card.dataset.title || "";
     lightboxScope.textContent = card.dataset.scope || "";
   }
 
   function closeLightbox() {
+    if (!lightbox) return;
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
   }
 
-  portfolioCards.forEach((card) => {
-    card.addEventListener("click", () => openLightbox(card));
-  });
+  if (portfolioGrid) {
+    portfolioGrid.addEventListener("click", (e) => {
+      const card = e.target.closest(".portfolio-card");
+      if (card) openLightbox(card);
+    });
+    portfolioGrid.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        const card = e.target.closest(".portfolio-card");
+        if (card) {
+          e.preventDefault();
+          openLightbox(card);
+        }
+      }
+    });
+  }
 
   if (lightboxClose) {
     lightboxClose.addEventListener("click", closeLightbox);

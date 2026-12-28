@@ -3,20 +3,20 @@ import type { SiteContent } from "../lib/cms-types.ts";
 export const DEFAULT_SITE_CONTENT: SiteContent = {
   business: {
     brandName: "HEMANT INTERIOR",
-    brandSub: "Mumbai • Navi Mumbai • Thane • Pune • Goa",
+    brandSub: "",
     phoneDisplay: "+91 93211 49639",
     whatsappNumber: "919321149639",
-    serviceAreasShort: "Mumbai • Navi Mumbai • Thane • Pune • Maharashtra • Goa",
+    serviceAreasShort: "Mumbai • Navi Mumbai • Pune • Maharashtra • Goa",
     serviceAreasFull:
-      "Mumbai • Navi Mumbai • Mira Road • Bhayandar • Thane • Pune • Maharashtra • Goa",
+      "Mumbai • Navi Mumbai • Mira Road • Bhayandar • Pune • Maharashtra • Goa",
     workingHours: "Mon – Sun: 10:00 AM – 8:00 PM",
     footerDescription:
-      "Complete residential and commercial turnkey interior contracting across Mumbai, Navi Mumbai, Mira Road, Bhayandar, Thane, Pune, Maharashtra, and Goa.",
+      "Complete residential and commercial turnkey interior contracting across Mumbai, Navi Mumbai, Mira Road, Bhayandar, Pune, Maharashtra, and Goa.",
   },
   hero: {
     eyebrowDesktop:
-      "Mumbai • Navi Mumbai • Mira Road • Bhayandar • Thane • Pune • Maharashtra • Goa",
-    eyebrowMobile: "Mumbai • Navi Mumbai • Thane • Pune • Goa",
+      "Mumbai • Navi Mumbai • Mira Road • Bhayandar • Pune • Maharashtra • Goa",
+    eyebrowMobile: "Mumbai • Navi Mumbai • Pune • Goa",
     headline: "Transforming Spaces Into <em>Timeless Luxury.</em>",
     leadDesktop:
       "Turnkey interiors for <strong>homes, kitchens &amp; offices</strong>&mdash;crafted with certified <strong>BWR &amp; BWP marine plywood</strong>.",
@@ -68,7 +68,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   about: {
     eyebrow: "About Hemant Interior",
     heading: "Precision Craftsmanship & Honest Execution",
-    lead: "End-to-end turnkey interiors for homes, villas, and offices across Mumbai, Navi Mumbai, Mira Bhayandar, Thane, Pune, Maharashtra, and Goa.",
+    lead: "End-to-end turnkey interiors for homes, villas, and offices across Mumbai, Navi Mumbai, Mira Bhayandar, Pune, Maharashtra, and Goa.",
     secondaryText:
       "One experienced team managing carpentry, civil, electrical, and painting under strict quality supervision.",
     quote:
@@ -135,7 +135,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   portfolioSection: {
     eyebrow: "Signature Projects & Products",
     heading:
-      "Executed Across Mumbai, Navi Mumbai, Thane, Pune, Maharashtra & Goa",
+      "Executed Across Mumbai, Navi Mumbai, Pune, Maharashtra & Goa",
     projects: [
       {
         id: "proj-turnkey-1",
@@ -308,7 +308,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     items: [
       {
         id: "vid-1",
-        tag: "Turnkey Residence • Mira Road / Thane",
+        tag: "Turnkey Residence • Mira Road",
         title: "3BHK Full Turnkey Site Walkthrough",
         description:
           "Complete civil, marble flooring, cove ceiling, dining & BWR/BWP carpentry handover.",
@@ -345,7 +345,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         num: "01",
         title: "Free Site Visit & Assessment",
         description:
-          "We inspect your site in Mumbai, Navi Mumbai, Mira Road, Bhayandar, Thane, Pune, Maharashtra, or Goa and map your space requirements.",
+          "We inspect your site in Mumbai, Navi Mumbai, Mira Road, Bhayandar, Pune, Maharashtra, or Goa and map your space requirements.",
       },
       {
         num: "02",
@@ -371,7 +371,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     eyebrow: "The Hemant Interior Standard",
     heading: "Built for Longevity.<br />Delivered on Promise.",
     description:
-      "Disciplined execution across Mumbai, Navi Mumbai, Thane, Pune, Maharashtra, and Goa.",
+      "Disciplined execution across Mumbai, Navi Mumbai, Pune, Maharashtra, and Goa.",
     cards: [
       {
         title: "Certified BWR, BWP & ISI Materials",
@@ -399,8 +399,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     eyebrow: "Contact Hemant Interior",
     heading: "Get a Free Site Visit & Project Estimate",
     description:
-      "Call or WhatsApp us directly for a free site visit and project estimate across Mumbai, Navi Mumbai, Mira Road, Bhayandar, Thane, Pune, Maharashtra, and Goa.",
-    locationPlaceholder: "Mumbai, Navi Mumbai, Thane, Pune, Goa...",
+      "Call or WhatsApp us directly for a free site visit and project estimate across Mumbai, Navi Mumbai, Mira Road, Bhayandar, Pune, Maharashtra, and Goa.",
+    locationPlaceholder: "Mumbai, Navi Mumbai, Pune, Goa...",
   },
 };
 
