@@ -416,6 +416,41 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (e.key === "ArrowRight" && lightboxNext) lightboxNext.click();
   });
 
+  // Drag-to-scroll for service pills
+  const pillBar = document.querySelector(".checkbox-pills");
+  if (pillBar) {
+    let isDown = false;
+    let startX = 0;
+    let scrollStart = 0;
+    let dragged = false;
+
+    pillBar.addEventListener("mousedown", (e) => {
+      isDown = true;
+      dragged = false;
+      startX = e.pageX - pillBar.offsetLeft;
+      scrollStart = pillBar.scrollLeft;
+    });
+
+    window.addEventListener("mouseup", () => {
+      isDown = false;
+    });
+
+    pillBar.addEventListener("mousemove", (e) => {
+      if (!isDown) return;
+      const x = e.pageX - pillBar.offsetLeft;
+      const walk = x - startX;
+      if (Math.abs(walk) > 5) dragged = true;
+      pillBar.scrollLeft = scrollStart - walk;
+    });
+
+    pillBar.addEventListener("click", (e) => {
+      if (dragged) {
+        e.preventDefault();
+        dragged = false;
+      }
+    }, true);
+  }
+
   // Consultation form
   const quoteForm = document.getElementById("quoteForm");
   const formStatus = document.getElementById("formStatus");
