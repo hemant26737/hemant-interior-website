@@ -179,6 +179,22 @@ export async function updateAdminCredentials(
   return { ok: true, username: updated.username };
 }
 
+export async function updateAdminPasswordDirect(
+  newPassword: string
+): Promise<{ ok: boolean; username?: string; error?: string }> {
+  if (!newPassword || newPassword.length < 6) {
+    return { ok: false, error: "New password must be at least 6 characters." };
+  }
+  const cfg = await readOrCreateAdminConfig();
+  const updated: AdminConfig = {
+    username: cfg.username,
+    passwordHash: hashPassword(newPassword),
+    sessionSecret: cfg.sessionSecret,
+  };
+  await writeAdminConfig(updated);
+  return { ok: true, username: updated.username };
+}
+
 export async function createSessionToken(username: string): Promise<string> {
   const cfg = await readOrCreateAdminConfig();
   const payload = JSON.stringify({

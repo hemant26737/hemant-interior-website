@@ -900,7 +900,22 @@
       <div class="section-heading">
         <h2>Admin Login Settings</h2>
       </div>
+      <div class="card" style="max-width:520px;margin-bottom:20px;">
+        <h3 style="margin-top:0;margin-bottom:8px;">Quick Password Update</h3>
+        <p style="margin-top:0;margin-bottom:14px;opacity:0.8;font-size:0.9rem;">
+          Type a new password and press <strong>Enter</strong> to update it immediately.
+        </p>
+        <form id="quickPassForm">
+          <div class="field">
+            <label for="quickNewPass">New Password (min 6 chars) *</label>
+            <input type="password" id="quickNewPass" required minlength="6" placeholder="Type new password & press Enter" />
+          </div>
+          <p id="quickPassMsg" class="error-msg"></p>
+          <button type="submit" class="btn btn-primary">Update Password</button>
+        </form>
+      </div>
       <div class="card" style="max-width:520px;">
+        <h3 style="margin-top:0;margin-bottom:14px;">Update Username & Password</h3>
         <form id="credsForm">
           <div class="field">
             <label for="curPass">Current Password *</label>
@@ -919,6 +934,25 @@
         </form>
       </div>
     `;
+
+    document.getElementById("quickPassForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById("quickPassMsg");
+      msgEl.textContent = "";
+      try {
+        await apiJson("/api/auth", {
+          method: "POST",
+          body: JSON.stringify({
+            action: "quick-password",
+            password: document.getElementById("quickNewPass").value,
+          }),
+        });
+        document.getElementById("quickNewPass").value = "";
+        showToast("Password updated!");
+      } catch (err) {
+        msgEl.textContent = err.message;
+      }
+    });
 
     document.getElementById("credsForm").addEventListener("submit", async (e) => {
       e.preventDefault();
