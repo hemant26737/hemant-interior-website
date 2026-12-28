@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "server.ts": {
+      "includeFiles": "{*.html,*.css,*.js,images/**,videos/**,node_modules/shaders/dist/**}"
+    }
+  },
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/server.ts" }
+  ]
+}
