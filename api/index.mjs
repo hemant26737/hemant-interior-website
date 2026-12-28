@@ -975,7 +975,12 @@ async function getSession(req) {
 async function handleApiAuth(req, res) {
   if (req.method === "GET") {
     const session = await getSession(req);
-    sendJson(res, 200, { ...session, storage: useSupabase() ? "supabase" : "local" });
+    sendJson(res, 200, {
+      ...session,
+      storage: useSupabase() ? "supabase" : "local",
+      hasUrl: Boolean(process.env.SUPABASE_URL),
+      hasKey: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY)
+    });
     return;
   }
   if (req.method === "POST") {
