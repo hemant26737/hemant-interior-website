@@ -1,11 +1,27 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": {
-    "server.ts": {
-      "includeFiles": "{*.html,*.css,*.js,images/**,videos/**,node_modules/shaders/dist/**}"
-    }
-  },
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/server.ts" }
+  "version": 2,
+  "builds": [
+    {
+      "src": "server.ts",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "node_modules/shaders/dist/**"
+        ]
+      }
+    },
+    { "src": "*.html", "use": "@vercel/static" },
+    { "src": "*.css", "use": "@vercel/static" },
+    { "src": "*.js", "use": "@vercel/static" },
+    { "src": "images/**", "use": "@vercel/static" },
+    { "src": "videos/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/server.ts" },
+    { "src": "/vendor/shaders/(.*)", "dest": "/server.ts" },
+    { "src": "/admin", "dest": "/admin.html" },
+    { "src": "/admin/", "dest": "/admin.html" },
+    { "src": "/", "dest": "/index.html" }
   ]
 }
