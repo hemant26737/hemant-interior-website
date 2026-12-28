@@ -19,9 +19,9 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     eyebrowMobile: "Mumbai • Navi Mumbai • Thane • Pune • Goa",
     headline: "Transforming Spaces Into <em>Timeless Luxury.</em>",
     leadDesktop:
-      "Complete turnkey interior design and contracting solutions for <strong>1BHK, 2BHK &amp; 3BHK homes</strong>, modular kitchens, corporate offices, and commercial showrooms&mdash;managed under one roof with certified <strong>BWR &amp; BWP marine plywood</strong> and transparent pricing.",
+      "Turnkey interiors for <strong>homes, kitchens &amp; offices</strong>&mdash;crafted with certified <strong>BWR &amp; BWP marine plywood</strong>.",
     leadMobile:
-      "End-to-end turnkey interiors for <strong>homes, kitchens &amp; offices</strong>&mdash;crafted with certified <strong>BWR &amp; BWP marine plywood</strong>.",
+      "Turnkey <strong>homes, kitchens &amp; offices</strong> in certified <strong>BWR &amp; BWP plywood</strong>.",
     ctaPrimary: "Book Free Site Visit →",
     trustItems: [
       { value: "100%", label: "Turnkey Execution" },
@@ -68,11 +68,11 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   about: {
     eyebrow: "About Hemant Interior",
     heading: "Precision Craftsmanship & Honest Execution",
-    lead: "At <strong>Hemant Interior</strong>, we deliver end-to-end turnkey interior solutions for 1BHK, 2BHK, 3BHK residences, villas, offices, and commercial spaces across Mumbai, Navi Mumbai, Mira Bhayandar, Thane, Pune, Maharashtra, and Goa.",
+    lead: "End-to-end turnkey interiors for homes, villas, and offices across Mumbai, Navi Mumbai, Mira Bhayandar, Thane, Pune, Maharashtra, and Goa.",
     secondaryText:
-      "Instead of dealing with separate contractors for carpentry, civil work, electricals, and painting, our experienced team manages everything under strict quality supervision and clear timelines.",
+      "One experienced team managing carpentry, civil, electrical, and painting under strict quality supervision.",
     quote:
-      "Certified BWR & BWP marine plywood, branded hardware, transparent item-wise pricing, and clean finishing—built to last for years.",
+      "Certified BWR & BWP marine plywood, branded hardware, and transparent item-wise pricing.",
     primaryImage: "images/imgi_224_2.jpg",
     secondaryImage:
       "images/imgi_85_AL4_8WiCrjVWR1ewVAaijkJdt61XjZrquh43xc2Nb5JZgfb0hP4bemGO9LHGaq25a8uMfRfKvCsl6r7PJVU_3cGQnAlpUVyfU_7YJB-n8XT9wsQKQcB1W59ncyekKf1emrgHcfqukjv4lWPJPYo=s1360-w1360-h1020-r.webp",
@@ -91,45 +91,44 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   },
   servicesSection: {
     eyebrow: "Our Turnkey Services",
-    heading: "Complete Residential & Commercial Contracting Under One Roof",
-    subtitle:
-      "Six specialized execution verticals delivered with clean finishing and strict quality supervision.",
+    heading: "Complete Turnkey Services",
+    subtitle: "",
     items: [
       {
         num: "01",
         title: "Modular Kitchen & Carpentry",
         description:
-          "Custom tandem modular kitchens, sliding wardrobes, hydraulic beds, and TV units crafted with BWR & BWP marine plywood and branded soft-close hardware.",
+          "BWR & BWP marine ply kitchens, wardrobes, and TV units with soft-close hardware.",
       },
       {
         num: "02",
         title: "False Ceiling & Lighting",
         description:
-          "Modern POP & gypsum false ceilings paired with warm cove lights, COB spotlights, profile lights, and architectural magnetic tracks.",
+          "POP & gypsum ceilings with warm cove, COB, and profile lighting.",
       },
       {
         num: "03",
         title: "Civil & Flooring Work",
         description:
-          "Vitrified tiling, granite & quartz kitchen platforms, bathroom renovation, waterproofing, and structural wall modifications.",
+          "Vitrified tiling, quartz counters, bathroom remodeling & waterproofing.",
       },
       {
         num: "04",
         title: "Electrical & Wiring",
         description:
-          "Safe concealed copper wiring, branded modular switchboards, DB box setup, inverter connections, and smart lighting integration.",
+          "Concealed copper wiring, modular switchboards & smart lighting.",
       },
       {
         num: "05",
         title: "Painting & Wall Finishes",
         description:
-          "Gypsum/putty punning, Royale luxury emulsions, designer texture walls, PU polish, and sleek duco paint finishes.",
+          "Royale emulsions, designer textures, PU polish & duco finishes.",
       },
       {
         num: "06",
-        title: "Office & Commercial Interiors",
+        title: "Office & Commercial",
         description:
-          "Modern staff workstations, executive & boss cabins, glass partitions, conference rooms, reception lobbies, clinics, and retail showrooms.",
+          "Staff workstations, executive cabins, glass partitions & showrooms.",
       },
     ],
   },
@@ -304,9 +303,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   },
   videosSection: {
     eyebrow: "Complete Site Video Walkthroughs",
-    heading: "Real Site Handovers & Completed Walkthroughs",
-    subtitle:
-      "Inspect our finishing quality, false ceiling alignment, BWR & BWP carpentry, and turnkey execution in motion.",
+    heading: "Completed Site Video Walkthroughs",
+    subtitle: "",
     items: [
       {
         id: "vid-1",
@@ -373,27 +371,27 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     eyebrow: "The Hemant Interior Standard",
     heading: "Built for Longevity.<br />Delivered on Promise.",
     description:
-      "Every square foot we execute across Mumbai, Navi Mumbai, Mira Bhayandar, Thane, Pune, Maharashtra, and Goa reflects disciplined engineering, certified materials, and honest communication.",
+      "Disciplined execution across Mumbai, Navi Mumbai, Thane, Pune, Maharashtra, and Goa.",
     cards: [
       {
         title: "Certified BWR, BWP & ISI Materials",
         description:
-          "Moisture-resistant BWR plywood and waterproof BWP marine plywood, branded soft-close hardware, copper wiring, and Royale/PU finishes built to last for years.",
+          "Moisture-resistant BWR & waterproof BWP marine plywood with branded hardware.",
       },
       {
         title: "Transparent Item-Wise Pricing",
         description:
-          "Detailed item-by-item quotations before work begins. Clear scope, zero hidden charges, and milestone-linked payments.",
+          "Clear upfront BOQ, zero hidden charges, and milestone-linked payments.",
       },
       {
         title: "On-Time Project Delivery",
         description:
-          "Because we manage civil, electrical, ceiling, carpentry, and painting under one roof, handover dates stay firmly on track.",
+          "All trades managed under one roof so handover dates stay on track.",
       },
       {
         title: "Tailored to Your Budget",
         description:
-          "Smart material engineering that balances timeless luxury aesthetics with practical value for 1BHK/2BHK/3BHK homes and offices.",
+          "Smart material engineering for homes, offices & commercial spaces.",
       },
     ],
   },

@@ -1126,8 +1126,33 @@ h2 {
 
 /* Why Us (Deep Emerald-Obsidian) */
 .why-us {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(135deg, #0e1715 0%, #152823 100%);
   color: var(--text-light);
+}
+
+.why-us .container {
+  position: relative;
+  z-index: 2;
+}
+
+.shader-bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.shader-hero {
+  opacity: 0.28;
+  mix-blend-mode: screen;
+}
+
+.shader-why {
+  opacity: 0.52;
 }
 
 .why-grid {

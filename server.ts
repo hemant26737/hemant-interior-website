@@ -362,6 +362,12 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    if (pathname.startsWith("/vendor/shaders/")) {
+      const subPath = pathname.slice("/vendor/shaders/".length);
+      await serveStaticFile(res, path.join("node_modules", "shaders", "dist", subPath));
+      return;
+    }
+
     if (pathname === "/admin" || pathname === "/admin/") {
       await serveStaticFile(res, "admin.html");
       return;
