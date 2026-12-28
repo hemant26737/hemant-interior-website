@@ -481,11 +481,33 @@ async function readOrCreateAdminConfig() {
     );
     if (res.ok) {
       const rows = await res.json();
-      if (rows[0]?.username && rows[0]?.password_hash && rows[0]?.session_secret) {
+      const row = rows[0];
+      const hasNewPassword =
+        typeof row?.new_password === "string" && row.new_password.trim().length > 0;
+      if (row?.username && row?.session_secret && (row.password_hash || hasNewPassword)) {
+        if (hasNewPassword) {
+          const promotedHash = hashPassword(row.new_password);
+          const patchRes = await fetch(`${baseUrl}/rest/v1/admin_config?id=eq.1`, {
+            method: "PATCH",
+            headers: supabaseHeaders(),
+            body: JSON.stringify({
+              password_hash: promotedHash,
+              new_password: null
+            })
+          });
+          if (!patchRes.ok) {
+            throw new Error(`Supabase admin new_password promotion failed: ${patchRes.status}`);
+          }
+          return {
+            username: row.username,
+            passwordHash: promotedHash,
+            sessionSecret: row.session_secret
+          };
+        }
         return {
-          username: rows[0].username,
-          passwordHash: rows[0].password_hash,
-          sessionSecret: rows[0].session_secret
+          username: row.username,
+          passwordHash: row.password_hash,
+          sessionSecret: row.session_secret
         };
       }
     }
@@ -953,7 +975,7 @@ async function getSession(req) {
 async function handleApiAuth(req, res) {
   if (req.method === "GET") {
     const session = await getSession(req);
-    sendJson(res, 200, session);
+    sendJson(res, 200, { ...session, storage: useSupabase() ? "supabase" : "local" });
     return;
   }
   if (req.method === "POST") {
